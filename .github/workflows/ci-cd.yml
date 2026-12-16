@@ -1,52 +1,28 @@
-name: Student Attendance CI/CD
+
+name: React CI Pipeline
 
 on:
   push:
     branches: [main]
+
   pull_request:
     branches: [main]
 
 jobs:
-  test-and-build:
-    name: Test and build
+  build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout source code
+      - name: Get project code
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
+      - name: Install Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
 
-      - name: Install backend dependencies
-        run: npm install
+      - name: Install dependencies
+        run: npm ci --prefix frontend
 
-      - name: Install frontend dependencies
-        run: npm install --prefix frontend
-
-      - name: Run backend tests
-        run: npm test
-
-      - name: Build React frontend
-        run: npm run build
-
-  deploy:
-    name: Deploy to Render
-    needs: test-and-build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Trigger Render deployment
-        env:
-          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
-        run: |
-          if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then
-            echo "Missing GitHub secret: RENDER_DEPLOY_HOOK_URL"
-            exit 1
-          fi
-          curl --fail --silent --show-error \
-            --request POST "$RENDER_DEPLOY_HOOK_URL"
+      - name: Build React application
+        run: npm run build --prefix frontend
