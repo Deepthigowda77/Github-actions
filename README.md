@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Student Attendance Management System
 
 A full-stack practice project using React, CSS, JavaScript, Node.js, Express and PostgreSQL.
@@ -115,3 +116,6 @@ Keep the deploy hook URL private. Never commit it to Git.
 - The summary cards calculate the attendance rate from students marked today.
 - Render free-tier availability and database retention limits can change; check the current plan details before deploying.
 - This is a learning project, not a production-ready school information system. Add authentication, authorization, input rate limits, audit logs and backups before using real student data.
+=======
+# Github-actions
+>>>>>>> 3a33c8a48dd7820d8005d54ebeddc2479afe44ed
