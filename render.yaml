@@ -1,0 +1,22 @@
+databases:
+  - name: student-attendance-db
+    databaseName: attendance
+    user: attendance_user
+    plan: free
+
+services:
+  - type: web
+    name: student-attendance-system
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm ci --prefix frontend && npm run build
+    startCommand: npm start
+    autoDeploy: false
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: student-attendance-db
+          property: connectionString
